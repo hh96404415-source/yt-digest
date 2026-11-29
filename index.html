@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <base target="_top">
@@ -97,6 +97,14 @@
       -webkit-tap-highlight-color: transparent;
     }
     .btn-fav.on { color: #ffd166; }
+    .btn-done {
+      background: transparent; border: 1px solid #2f4a33; color: #7fd08c;
+      width: 24px; height: 24px; border-radius: 12px; cursor: pointer;
+      font-size: 13px; line-height: 1; padding: 0; margin-left: auto;
+      display: inline-flex; align-items: center; justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-done:active { background: #22331f; }
     .btn-read {
       background: #1f2a1f; border: 1px solid #2f4a33; color: #8fd39a;
       font-size: 14px; padding: 9px 18px; border-radius: 8px; cursor: pointer;
@@ -361,11 +369,11 @@
         var date = r.date ? '<span class="date">發佈 ' + esc(r.date) + '</span>' : '';
         var dot = isRead(r) ? '' : '<span class="unread-dot" title="未讀"></span>';
         var favBtn = '<button class="btn-fav' + (isFav(r) ? ' on' : '') + '" onclick="toggleFav(' + realIdx + ')" title="' + (isFav(r) ? '取消收藏' : '收藏') + '">' + (isFav(r) ? '★' : '☆') + '</button>';
-        var readBtn = (state.editMode && !isRead(r)) ?
-          '<button class="btn-read" onclick="markOne(' + realIdx + ')">✓ 已讀</button>' : '';
-        var foot = readBtn ? '<div class="card-foot">' + readBtn + '</div>' : '';
+        var doneBtn = !isRead(r) ?
+          '<button class="btn-done" onclick="event.stopPropagation();markOne(' + realIdx + ')" title="標記已讀" aria-label="標記已讀">✓</button>' : '';
+        var foot = '';
         return '<div data-idx="' + realIdx + '" class="card' + (isRead(r) ? ' read' : '') + (open ? ' open' : '') + '">' +
-          '<div class="meta">' + cat + chan + date + play + favBtn + dot + '</div>' +
+          '<div class="meta">' + cat + chan + date + play + favBtn + dot + doneBtn + '</div>' +
           '<div class="title" onclick="toggleCard(' + realIdx + ')">' + title + '<span class="caret">▸</span></div>' +
           '<div class="body"><div class="summary">' + renderSummary(r.summary) + '</div>' + foot + '</div>' +
         '</div>';
