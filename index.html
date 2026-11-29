@@ -140,7 +140,7 @@
     // 預設是「唯讀」：看不到任何標記按鈕。
     // 隱形入口：連點標題兩下 → 顯示「✓ 已讀 / 全部已讀」；再連點兩下關閉。
     // 「已讀」只記在這台裝置的 localStorage，不會寫回任何地方、不影響別人。
-    var state = { rows: [], filter: 'all', showRead: true, open: {}, readIds: {}, editMode: false, fav: {} };
+    var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {} };
     var READ_KEY = 'ytdigest_read';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
@@ -297,6 +297,16 @@
       render();
       toast('已清除已讀記錄');
     }
+    // 已讀記錄只保留「目前還在這 50 則裡」的 id，被洗掉的舊影片不留痕跡。
+    function pruneReadIds() {
+      var live = {};
+      state.rows.forEach(function(r){ live[String(r.id)] = 1; });
+      var changed = false;
+      Object.keys(state.readIds).forEach(function(k){
+        if (!live[k]) { delete state.readIds[k]; changed = true; }
+      });
+      if (changed) saveReadIds();
+    }
     function render() {
       var el = document.getElementById('list');
       var unread = state.rows.filter(function(r){ return !isRead(r); }).length;
@@ -318,9 +328,9 @@
       if (!arr.length) {
         el.innerHTML = '<div class="empty">' +
           (state.rows.length
-            ? (state.showRead ? '這個分類目前沒有摘要。' : '沒有未讀摘要（' + state.rows.length + ' 則已讀）。')
+            ? (state.showRead ? '這個分類目前沒有摘要。' : '全部看完了 — 這 ' + state.rows.length + ' 則都已標記已讀。')
             : '還沒有摘要。等新影片出現就會出現在這裡。') +
-          '<br><br><button class="chip" onclick="toggleRead()">' + (state.showRead ? '只看未讀' : '顯示全部') + '</button></div>';
+          '<br><br><button class="chip" onclick="toggleRead()">' + (state.showRead ? '只看未讀' : '顯示已讀') + '</button></div>';
         return;
       }
       el.innerHTML = arr.map(function(r, idx){
@@ -365,6 +375,7 @@
         })
         .then(function(rows){
           state.rows = mergeFavs(rows || []);
+          pruneReadIds();
           renderChips();
           render();
         })
