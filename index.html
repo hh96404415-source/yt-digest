@@ -125,6 +125,7 @@
     <div class="toolbar">
       <span id="count"></span>
       <button class="btn-all" id="btnAllRead" onclick="markAll()">✓ 全部已讀</button>
+      <button class="btn-all" id="btnClearRead" onclick="clearReadAll()">清除已讀</button>
     </div>
     <div class="chips" id="chips"></div>
   </header>
@@ -139,7 +140,7 @@
     // 預設是「唯讀」：看不到任何標記按鈕。
     // 隱形入口：連點標題兩下 → 顯示「✓ 已讀 / 全部已讀」；再連點兩下關閉。
     // 「已讀」只記在這台裝置的 localStorage，不會寫回任何地方、不影響別人。
-    var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {} };
+    var state = { rows: [], filter: 'all', showRead: true, open: {}, readIds: {}, editMode: false, fav: {} };
     var READ_KEY = 'ytdigest_read';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
@@ -287,12 +288,22 @@
       render();
       toast('已標記已讀');
     }
+    function clearReadAll() {
+      if (!Object.keys(state.readIds).length) { toast('本來就沒有已讀記錄'); return; }
+      if (!confirm('清除這台裝置上的全部「已讀」記錄？')) return;
+      state.readIds = {};
+      saveReadIds();
+      state.showRead = true;
+      render();
+      toast('已清除已讀記錄');
+    }
     function render() {
       var el = document.getElementById('list');
       var unread = state.rows.filter(function(r){ return !isRead(r); }).length;
       document.getElementById('count').innerHTML =
         '未讀 <b>' + unread + '</b> / 共 ' + state.rows.length + ' 則';
       document.getElementById('btnAllRead').style.display = state.editMode ? '' : 'none';
+      document.getElementById('btnClearRead').style.display = state.editMode ? '' : 'none';
       var sub = '更新於 ' + new Date().toLocaleString();
       if (state.editMode) sub += ' · 管理模式（連點標題兩下關閉）';
       document.getElementById('updated').textContent = sub;
@@ -306,8 +317,10 @@
 
       if (!arr.length) {
         el.innerHTML = '<div class="empty">' +
-          (state.rows.length ? '沒有未讀摘要。' : '還沒有摘要。等新影片出現就會出現在這裡。') +
-          '<br><br><button class="chip" onclick="toggleRead()">' + (state.showRead ? '只看未讀' : '顯示已讀') + '</button></div>';
+          (state.rows.length
+            ? (state.showRead ? '這個分類目前沒有摘要。' : '沒有未讀摘要（' + state.rows.length + ' 則已讀）。')
+            : '還沒有摘要。等新影片出現就會出現在這裡。') +
+          '<br><br><button class="chip" onclick="toggleRead()">' + (state.showRead ? '只看未讀' : '顯示全部') + '</button></div>';
         return;
       }
       el.innerHTML = arr.map(function(r, idx){
