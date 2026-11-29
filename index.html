@@ -47,6 +47,9 @@
       padding: 18px 16px 14px; margin-bottom: 14px;
     }
     .card.read { opacity: .45; }
+    .card { transition: transform .18s ease-out; }
+    .card.swiping { transition: none; background: #233026; }
+    .card.open { touch-action: pan-y; }
     .meta { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
     .channel {
       background: #2a3140; color: #aab4c6; font-size: 13px;
@@ -368,6 +371,41 @@
         '</div>';
       }).join('');
     }
+    // 展開卡片後「按住往左滑」＝標記已讀（手指離開才判定，滑不夠遠會彈回）
+    (function () {
+      var sw = null;
+      document.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        var card = e.target.closest && e.target.closest('.card');
+        if (!card) return;
+        var idx = card.getAttribute('data-idx');
+        if (!state.open[idx]) return;
+        sw = { card: card, idx: idx, x0: e.clientX, y0: e.clientY, dx: 0, axis: null };
+      });
+      document.addEventListener('pointermove', function (e) {
+        if (!sw) return;
+        var dx = e.clientX - sw.x0, dy = e.clientY - sw.y0;
+        if (!sw.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          sw.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        }
+        if (sw.axis !== 'x') return;
+        sw.dx = dx;
+        if (dx < 0) {
+          sw.card.style.transform = 'translateX(' + Math.max(dx, -150) + 'px)';
+          sw.card.classList.add('swiping');
+        }
+      });
+      function endSwipe() {
+        if (!sw) return;
+        var card = sw.card, idx = sw.idx, dx = sw.dx;
+        card.style.transform = '';
+        card.classList.remove('swiping');
+        sw = null;
+        if (dx <= -70) markOne(parseInt(idx, 10));
+      }
+      document.addEventListener('pointerup', endSwipe);
+      document.addEventListener('pointercancel', endSwipe);
+    })();
     function toggleCard(i) {
       state.open[i] = !state.open[i];
       render();
