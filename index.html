@@ -41,6 +41,15 @@
       color: #9aa4b2; font-size: 13px; padding: 6px 13px; border-radius: 999px; cursor: pointer;
     }
     .chip.on { background: #2f6df6; border-color: #2f6df6; color: #fff; }
+    .search { display: none; margin-top: 10px; }
+    .search.on { display: block; }
+    .search input {
+      width: 100%; box-sizing: border-box; background: #14181f; color: #e6e8eb;
+      border: 1px solid #2c333d; border-radius: 10px; padding: 10px 13px; font-size: 15px;
+      outline: none; -webkit-appearance: none;
+    }
+    .search input:focus { border-color: #2f6df6; }
+    .arc-note { color: #6b7380; font-size: 13px; margin: 0 0 12px; }
     .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 40px; }
     .card {
       background: #1a1e25; border: 1px solid #262b34; border-radius: 14px;
@@ -139,6 +148,9 @@
       <button class="btn-all" id="btnClearRead" onclick="clearReadAll()">清除已讀</button>
     </div>
     <div class="chips" id="chips"></div>
+    <div class="search" id="searchWrap">
+      <input id="q" type="search" placeholder="搜尋標題 / 頻道 / 摘要…" oninput="onSearch(this.value)" autocomplete="off">
+    </div>
   </header>
   <div class="wrap" id="list">
     <div class="loading">載入中…</div>
@@ -151,7 +163,8 @@
     // 預設是「唯讀」：看不到任何標記按鈕。
     // 隱形入口：連點標題兩下 → 顯示「✓ 已讀 / 全部已讀」；再連點兩下關閉。
     // 「已讀」只記在這台裝置的 localStorage，不會寫回任何地方、不影響別人。
-    var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {} };
+    var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
+                  mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '' };
     var READ_KEY = 'ytdigest_read';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
@@ -269,18 +282,53 @@
     function renderChips() {
       var el = document.getElementById('chips');
       var chs = categories();
-      if (chs.length <= 1) { el.innerHTML = ''; return; }
-      var html = '<button class="chip' + (state.filter === 'all' ? ' on' : '') + '" onclick="setFilter(\'all\')">全部</button>';
-      html += '<button class="chip' + (state.filter === 'fav' ? ' on' : '') + '" onclick="setFilter(\'fav\')">⭐ 最愛</button>';
-      chs.forEach(function(c){
-        html += '<button class="chip' + (state.filter === c ? ' on' : '') + '" onclick="setFilter(\'' + esc(c).replace(/'/g,"\\'") + '\')">' + esc(c) + '</button>';
-      });
+      var main = state.mode === 'main';
+      var html = '<button class="chip' + (main && state.filter === 'all' ? ' on' : '') + '" onclick="setFilter(\'all\')">全部</button>';
+      html += '<button class="chip' + (main && state.filter === 'fav' ? ' on' : '') + '" onclick="setFilter(\'fav\')">⭐ 最愛</button>';
+      if (chs.length > 1) {
+        chs.forEach(function(c){
+          html += '<button class="chip' + (main && state.filter === c ? ' on' : '') + '" onclick="setFilter(\'' + esc(c).replace(/'/g,"\\'") + '\')">' + esc(c) + '</button>';
+        });
+      }
+      html += '<button class="chip' + (!main ? ' on' : '') + '" onclick="setMode(\'arc\')">🗄 歸檔' + (state.arc && state.arc.length ? ' ' + state.arc.length : '') + '</button>';
       el.innerHTML = html;
     }
     function setFilter(f) {
+      state.mode = 'main';
       state.filter = f;
       renderChips();
       render();
+    }
+    function setMode(m) {
+      state.mode = m;
+      renderChips();
+      if (m === 'arc') ensureArc();
+      render();
+    }
+    function onSearch(v) {
+      state.q = String(v || '');
+      render();
+    }
+    // 歸檔資料是另一支 archive.json，第一次切過去才抓，抓過就快取在記憶體
+    function ensureArc() {
+      if (state.arc || state.arcLoading) return;
+      state.arcLoading = true;
+      render();
+      fetch('archive.json?t=' + Date.now())
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(rows){
+          state.arc = rows || [];
+          state.arcErr = '';
+          state.arcLoading = false;
+          renderChips();
+          render();
+        })
+        .catch(function(e){
+          state.arc = [];
+          state.arcErr = (e && e.message) || String(e);
+          state.arcLoading = false;
+          render();
+        });
     }
     function isRead(r) { return !!state.readIds[String(r.id)]; }
     function markAll() {
@@ -331,8 +379,50 @@
       });
       if (changed) saveReadIds();
     }
+    function toggleCardKey(k) {
+      state.open[k] = !state.open[k];
+      render();
+    }
+    // 歸檔頁：唯讀清單（沒有 ✓ / 收藏），可展開、可搜尋
+    function renderArc() {
+      var el = document.getElementById('list');
+      document.getElementById('btnAllRead').style.display = 'none';
+      document.getElementById('btnClearRead').style.display = 'none';
+      var all = state.arc || [];
+      var q = String(state.q || '').trim().toLowerCase();
+      var arr = q ? all.filter(function(r){
+        return (String(r.title) + ' ' + String(r.channel) + ' ' + String(r.summary) + ' ' + String(r.category)).toLowerCase().indexOf(q) >= 0;
+      }) : all;
+      document.getElementById('count').innerHTML = q
+        ? '歸檔 <b>' + arr.length + '</b> / 共 ' + all.length + ' 則'
+        : '歸檔 <b>' + all.length + '</b> 則';
+      document.getElementById('updated').textContent = '歸檔：從摘要移出的舊資料，永久保留';
+      if (state.arcLoading) { el.innerHTML = '<div class="loading">載入歸檔…</div>'; return; }
+      if (state.arcErr) { el.innerHTML = '<div class="err">歸檔讀取失敗：' + esc(state.arcErr) + '</div>'; return; }
+      if (!arr.length) {
+        el.innerHTML = '<div class="empty">' + (all.length
+          ? '沒有符合「' + esc(state.q) + '」的歸檔。'
+          : '歸檔還是空的 — 摘要累積超過 300 則之後，舊的會自動搬來這裡，不會消失。') + '</div>';
+        return;
+      }
+      el.innerHTML = arr.map(function(r){
+        var key = 'a' + r.id;
+        var open = !!state.open[key];
+        var play = r.url ? '<a class="play" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="開影片">▶</a>' : '';
+        var cat = r.category ? '<span class="category">' + esc(r.category) + '</span>' : '';
+        var chan = r.channel ? '<span class="channel">' + esc(r.channel) + '</span>' : '';
+        var date = r.date ? '<span class="date">發佈 ' + esc(r.date) + '</span>' : '';
+        return '<div class="card' + (open ? ' open' : '') + '">' +
+          '<div class="meta">' + cat + chan + date + play + '</div>' +
+          '<div class="title" onclick="toggleCardKey(\'' + key + '\')">' + esc(r.title) + '<span class="caret">▸</span></div>' +
+          '<div class="body"><div class="summary">' + renderSummary(r.summary) + '</div></div>' +
+        '</div>';
+      }).join('');
+    }
     function render() {
       var el = document.getElementById('list');
+      document.getElementById('searchWrap').classList.toggle('on', state.mode === 'arc');
+      if (state.mode === 'arc') { renderArc(); return; }
       var unread = state.rows.filter(function(r){ return !isRead(r); }).length;
       document.getElementById('count').innerHTML =
         '未讀 <b>' + unread + '</b> / 共 ' + state.rows.length + ' 則';
