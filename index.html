@@ -164,7 +164,7 @@
     // 隱形入口：連點標題兩下 → 顯示「✓ 已讀 / 全部已讀」；再連點兩下關閉。
     // 「已讀」只記在這台裝置的 localStorage，不會寫回任何地方、不影響別人。
     var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
-                  mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '' };
+                  mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '', _sig: '' };
     var READ_KEY = 'ytdigest_read';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
@@ -314,7 +314,7 @@
       if (state.arc || state.arcLoading) return;
       state.arcLoading = true;
       render();
-      fetch('archive.json?t=' + Date.now())
+      fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function(rows){
           state.arc = rows || [];
@@ -512,27 +512,56 @@
       state.showRead = !state.showRead;
       render();
     }
-    function load() {
-      document.getElementById('list').innerHTML = '<div class="loading">載入中…</div>';
-      loadReadIds();
-      loadEditMode();
-      loadFav();
-      fetch('summary.json?t=' + Date.now())
+    // ── 資料載入 ──
+    // silent=false：手動↻或首次載入，先清空畫面顯示「載入中」
+    // silent=true ：回到前景自動更新，不閃屏；資料沒變就完全不動畫面，有變才重繪
+    var _loading = false, _lastLoad = 0;
+    function fetchMain(silent) {
+      if (_loading) return;
+      _loading = true;
+      var list = document.getElementById('list');
+      if (!silent) list.innerHTML = '<div class="loading">載入中…</div>';
+      loadReadIds(); loadEditMode(); loadFav();
+      fetch('summary.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function(r){
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         })
         .then(function(rows){
-          state.rows = mergeFavs(rows || []);
+          rows = rows || [];
+          _loading = false;
+          _lastLoad = Date.now();
+          var first = rows[0];
+          var sig = rows.length + '|' + (first ? [first.id, first.date, first.title].join('~') : '');
+          if (silent && sig === state._sig) return;   // 沒新東西，靜靜結束
+          state._sig = sig;
+          state.rows = mergeFavs(rows);
           pruneReadIds();
           renderChips();
           render();
+          if (silent) toast('已更新 · 共 ' + rows.length + ' 則');
         })
         .catch(function(e){
+          _loading = false;
+          if (silent) { toast('更新失敗，顯示的是上次的資料'); return; }
           document.getElementById('list').innerHTML =
             '<div class="err">讀取失敗：' + esc(e && e.message || e) + '</div>';
         });
     }
+    function load() { fetchMain(false); }
+    // 回到前景／從快取頁返回時，重新抓 summary.json（歸檔頁也一起重抓）
+    function refreshAll() {
+      state.arc = null; state.arcLoading = false;
+      if (state.mode === 'arc') ensureArc();
+      fetchMain(true);
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden && Date.now() - _lastLoad > 10000) refreshAll();
+    });
+    window.addEventListener('focus', function(){
+      if (Date.now() - _lastLoad > 10000) refreshAll();
+    });
+    window.addEventListener('pageshow', function(e){ if (e.persisted) refreshAll(); });
     load();
   </script>
 </body>
