@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="YT 摘要">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <style>
-    :root { color-scheme: dark; }
+    :root { color-scheme: dark; --fs: 19px; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -23,7 +23,7 @@
       background: #0f1115;
       color: #e6e8eb;
       -webkit-font-smoothing: antialiased;
-      font-size: 17px;
+      font-size: var(--fs);
       line-height: 1.65;
     }
     header {
@@ -32,33 +32,33 @@
       padding: 14px 16px 10px; border-bottom: 1px solid #23272e;
     }
     header h1 { margin: 0; font-size: 21px; letter-spacing: .5px; display: inline; cursor: default; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    .sub { color: #8b93a1; font-size: 13px; margin-top: 4px; }
+    .sub { color: #8b93a1; font-size: calc(var(--fs) - 6px); margin-top: 4px; }
     .toolbar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; margin-top: 10px; flex-wrap: wrap;
     }
-    #count { color: #8b93a1; font-size: 14px; }
+    #count { color: #8b93a1; font-size: calc(var(--fs) - 5px); }
     #count b { color: #e6e8eb; }
     .btn-all {
       background: #1f2530; border: 1px solid #323a46; color: #cfd6e0;
-      font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
     .btn-all:hover { background: #2a3340; }
     .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
     .chip {
       flex: 0 0 auto; background: transparent; border: 1px solid #2c333d;
-      color: #9aa4b2; font-size: 13px; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      color: #9aa4b2; font-size: calc(var(--fs) - 5px); padding: 6px 13px; border-radius: 999px; cursor: pointer;
     }
     .chip.on { background: #2f6df6; border-color: #2f6df6; color: #fff; }
     .search { display: none; margin-top: 10px; }
     .search.on { display: block; }
     .search input {
       width: 100%; box-sizing: border-box; background: #14181f; color: #e6e8eb;
-      border: 1px solid #2c333d; border-radius: 10px; padding: 10px 13px; font-size: 15px;
+      border: 1px solid #2c333d; border-radius: 10px; padding: 11px 13px; font-size: calc(var(--fs) - 3px);
       outline: none; -webkit-appearance: none;
     }
     .search input:focus { border-color: #2f6df6; }
-    .arc-note { color: #6b7380; font-size: 13px; margin: 0 0 12px; }
+    .arc-note { color: #6b7380; font-size: calc(var(--fs) - 5px); margin: 0 0 12px; }
     .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 40px; }
     .card {
       background: #1a1e25; border: 1px solid #262b34; border-radius: 14px;
@@ -70,29 +70,29 @@
     .card.open { touch-action: pan-y; }
     .meta { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
     .channel {
-      background: #2a3140; color: #aab4c6; font-size: 13px;
+      background: #2a3140; color: #aab4c6; font-size: calc(var(--fs) - 5px);
       padding: 5px 11px; border-radius: 999px;
     }
     .category {
-      background: #1f3a5f; color: #9cc6ff; font-size: 13px;
+      background: #1f3a5f; color: #9cc6ff; font-size: calc(var(--fs) - 5px);
       padding: 5px 11px; border-radius: 999px;
     }
-    .date { color: #6b7380; font-size: 13px; }
+    .date { color: #6b7380; font-size: calc(var(--fs) - 5px); }
     .unread-dot {
       width: 8px; height: 8px; border-radius: 50%; background: #2f6df6;
       display: inline-block; margin-left: auto;
     }
     .title {
-      font-size: 18px; font-weight: 700; line-height: 1.5; margin: 0;
+      font-size: calc(var(--fs) + 1px); font-weight: 700; line-height: 1.5; margin: 0;
       color: #fff; cursor: pointer;
     }
     .title .caret { color: #6b7380; font-size: 12px; margin-left: 6px; display: inline-block; transition: transform .15s; }
     .card.open .title .caret { transform: rotate(90deg); color: #6ea8ff; }
     .card .body { display: none; margin-top: 12px; }
     .card.open .body { display: block; }
-    .play { color: #6ea8ff; text-decoration: none; font-size: 12px; padding: 0 2px; }
+    .play { color: #6ea8ff; text-decoration: none; font-size: 13px; padding: 0 2px; }
     .summary {
-      font-size: 17px; line-height: 1.85; letter-spacing: .3px; color: #c6cdd7;
+      font-size: var(--fs); line-height: 1.85; letter-spacing: .3px; color: #c6cdd7;
       word-break: break-word;
     }
     .summary b, .summary strong { color: #fff; }
@@ -129,7 +129,7 @@
     }
     .btn-read:hover { background: #2a3d2b; }
     .btn-read:disabled { opacity: .5; }
-    .empty { text-align: center; color: #6b7380; padding: 60px 20px; font-size: 15px; line-height: 1.8; }
+    .empty { text-align: center; color: #6b7380; padding: 60px 20px; font-size: var(--fs); line-height: 1.8; }
     .loading { text-align: center; color: #6b7380; padding: 60px 20px; }
     .err { text-align: center; color: #f0857a; padding: 60px 20px; font-size: 14px; }
     .refresh {
@@ -137,6 +137,14 @@
       width: 46px; height: 46px; border-radius: 50%;
       background: #2a3140; border: 1px solid #38404e; color: #e6e8eb;
       font-size: 20px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.4);
+    }
+    .fsbtn {
+      position: fixed; left: 16px; bottom: 16px; z-index: 9;
+      height: 46px; padding: 0 15px; border-radius: 23px;
+      background: #2a3140; border: 1px solid #38404e; color: #e6e8eb;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+      -webkit-tap-highlight-color: transparent;
     }
     .toast {
       position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
@@ -165,6 +173,7 @@
     <div class="loading">載入中…</div>
   </div>
   <button class="refresh" onclick="load()" title="重新整理">↻</button>
+  <button class="fsbtn" id="btnFs" onclick="cycleFs()" title="字級：小／中／大">Aa 中</button>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -571,6 +580,22 @@
       if (Date.now() - _lastLoad > 10000) refreshAll();
     });
     window.addEventListener('pageshow', function(e){ if (e.persisted) refreshAll(); });
+    // 字級三檔（只存在這台裝置）
+    var FS_KEY = 'ytdigest_fs', FS_STEPS = [17, 19, 22], FS_LABELS = ['小', '中', '大'], _fsIdx = 1;
+    function applyFs(i, silent) {
+      _fsIdx = ((i % FS_STEPS.length) + FS_STEPS.length) % FS_STEPS.length;
+      document.documentElement.style.setProperty('--fs', FS_STEPS[_fsIdx] + 'px');
+      var b = document.getElementById('btnFs');
+      if (b) b.textContent = 'Aa ' + FS_LABELS[_fsIdx];
+      try { localStorage.setItem(FS_KEY, String(_fsIdx)); } catch (e) {}
+      if (!silent) toast('字級：' + FS_LABELS[_fsIdx] + '（' + FS_STEPS[_fsIdx] + 'px）');
+    }
+    function cycleFs() { applyFs(_fsIdx + 1); }
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem(FS_KEY); } catch (e) {}
+      applyFs(saved === null ? 1 : (parseInt(saved, 10) || 0), true);
+    })();
     load();
   </script>
 </body>
