@@ -184,6 +184,7 @@
     var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
                   mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '', _sig: '' };
     var READ_KEY = 'ytdigest_read';
+    var UI_VER = '2026-12-12a';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
 
@@ -446,7 +447,7 @@
         '未讀 <b>' + unread + '</b> / 共 ' + state.rows.length + ' 則';
       document.getElementById('btnAllRead').style.display = state.editMode ? '' : 'none';
       document.getElementById('btnClearRead').style.display = state.editMode ? '' : 'none';
-      var sub = '更新於 ' + new Date().toLocaleString();
+      var sub = '更新於 ' + new Date().toLocaleString() + ' · v' + UI_VER;
       if (state.editMode) sub += ' · 管理模式（連點標題兩下關閉）';
       document.getElementById('updated').textContent = sub;
 
@@ -580,6 +581,23 @@
       if (Date.now() - _lastLoad > 10000) refreshAll();
     });
     window.addEventListener('pageshow', function(e){ if (e.persisted) refreshAll(); });
+    // ── 每次進入都確保用的是「新 HTML + 新資料」──
+    // iOS 主畫面（web clip）會長時間保留舊頁面、不理 max-age，
+    // 所以用 URL 的 r 時間戳判斷：太舊就換一條全新 URL 重載（CDN 對新 URL 必回源）。
+    var FRESH_MIN = 30, _reloading = false;
+    function urlR() { var m = location.search.match(/[?&]r=(\d+)/); return m ? parseInt(m[1], 10) : 0; }
+    function forceFresh() {
+      if (_reloading) return false;
+      var st = urlR(), ageMin = st ? (Date.now() - st) / 60000 : 1e9;
+      if (ageMin <= FRESH_MIN) return false;
+      _reloading = true;
+      location.replace(location.pathname + '?r=' + Date.now());
+      return true;
+    }
+    function onEnter() { if (!forceFresh() && Date.now() - _lastLoad > 10000) refreshAll(); }
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) onEnter(); });
+    window.addEventListener('focus', onEnter);
+    window.addEventListener('pageshow', function(e){ if (e.persisted) onEnter(); });
     // 字級三檔（只存在這台裝置）
     var FS_KEY = 'ytdigest_fs', FS_STEPS = [17, 19, 22], FS_LABELS = ['小', '中', '大'], _fsIdx = 1;
     function applyFs(i, silent) {
@@ -596,7 +614,7 @@
       try { saved = localStorage.getItem(FS_KEY); } catch (e) {}
       applyFs(saved === null ? 1 : (parseInt(saved, 10) || 0), true);
     })();
-    load();
+    if (!forceFresh()) load();
   </script>
 </body>
 </html>
