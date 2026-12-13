@@ -186,7 +186,10 @@
     var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
                   mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '', _sig: '' };
     var READ_KEY = 'ytdigest_read';
-    var UI_VER = '2026-12-13a';
+    var UI_VER = '2026-12-13b';
+    // 由 export_summary.py 每次匯出自動改寫（例如 '20261213-1505'）。
+    // 資料檔名帶這串版本，等於每次資料更新都換一條 iOS 從未見過的路徑。
+    var DATA_VER = '20261213-1658';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
 
@@ -335,8 +338,7 @@
       if (state.arc || state.arcLoading) return;
       state.arcLoading = true;
       render();
-      fetch('archive.json?t=' + Date.now(), { cache: 'no-store' })
-        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      fetchRows(archiveFile(), 'archive.json')
         .then(function(rows){
           state.arc = rows || [];
           state.arcErr = '';
@@ -449,7 +451,8 @@
         '未讀 <b>' + unread + '</b> / 共 ' + state.rows.length + ' 則';
       document.getElementById('btnAllRead').style.display = state.editMode ? '' : 'none';
       document.getElementById('btnClearRead').style.display = state.editMode ? '' : 'none';
-      var sub = '更新於 ' + new Date().toLocaleString() + ' · v' + UI_VER;
+      var newest = state.rows.length ? (state.rows[0].date || '') : '';
+      var sub = '更新於 ' + new Date().toLocaleString() + ' · v' + UI_VER + (newest ? ' · 最新 ' + newest : '');
       if (state.editMode) sub += ' · 管理模式（連點標題兩下關閉）';
       document.getElementById('updated').textContent = sub;
 
@@ -550,6 +553,22 @@
       render();
     }
     // ── 資料載入 ──
+    // iOS 對「同一條路徑」的快取極頑固，連 ?t= 都可能不理；
+    // 所以資料檔名帶版本（summary-20261213-1505.json），換檔名＝換一條它沒見過的路徑。
+    // 舊版 HTML 指到的舊檔名若已被清掉，就退回固定檔名 summary.json / archive.json。
+    function fetchRows(name, fallbackName) {
+      return fetch(name + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) {
+          if (r.ok) return r.json();
+          if (!fallbackName) throw new Error('HTTP ' + r.status);
+          return fetch(fallbackName + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r2) {
+            if (!r2.ok) throw new Error('HTTP ' + r2.status);
+            return r2.json();
+          });
+        });
+    }
+    function summaryFile() { return DATA_VER ? 'summary-' + DATA_VER + '.json' : 'summary.json'; }
+    function archiveFile() { return DATA_VER ? 'archive-' + DATA_VER + '.json' : 'archive.json'; }
     // silent=false：手動↻或首次載入，先清空畫面顯示「載入中」
     // silent=true ：回到前景自動更新，不閃屏；資料沒變就完全不動畫面，有變才重繪
     var _loading = false, _lastLoad = 0;
@@ -559,11 +578,7 @@
       var list = document.getElementById('list');
       if (!silent) list.innerHTML = '<div class="loading">載入中…</div>';
       loadReadIds(); loadEditMode(); loadFav();
-      fetch('summary.json?t=' + Date.now(), { cache: 'no-store' })
-        .then(function(r){
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
+      fetchRows(summaryFile(), 'summary.json')
         .then(function(rows){
           rows = rows || [];
           _loading = false;
