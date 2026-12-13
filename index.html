@@ -186,7 +186,7 @@
     var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
                   mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '', _sig: '' };
     var READ_KEY = 'ytdigest_read';
-    var UI_VER = '2026-12-12b';
+    var UI_VER = '2026-12-13a';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
 
@@ -609,13 +609,21 @@
       var st = urlR(), ageMin = st ? (Date.now() - st) / 60000 : 1e9;
       if (ageMin <= FRESH_MIN) return false;
       _reloading = true;
-      location.replace(location.pathname + '?r=' + Date.now());
+      // 一律回到主檔（不是目前這條路徑），確保拿到的是最新版 HTML
+      location.replace('index.html?r=' + Date.now());
       return true;
     }
     function onEnter() { if (!forceFresh() && Date.now() - _lastLoad > 10000) refreshAll(); }
     document.addEventListener('visibilitychange', function(){ if (!document.hidden) onEnter(); });
     window.addEventListener('focus', onEnter);
     window.addEventListener('pageshow', function(e){ if (e.persisted) onEnter(); });
+    // 保險：iOS 有時既不重載頁面、也不發可見性事件，就用輪詢自己補
+    // （頁面被凍結時 timer 暫停，解凍後第一個 tick 就會執行）
+    setInterval(function(){
+      if (document.hidden) return;
+      if (forceFresh()) return;
+      if (Date.now() - _lastLoad > 300000) refreshAll();   // 資料超過 5 分鐘就重抓
+    }, 5000);
     // 字級三檔（只存在這台裝置）
     var FS_KEY = 'ytdigest_fs', FS_STEPS = [17, 19, 22], FS_LABELS = ['小', '中', '大'], _fsIdx = 1;
     function applyFs(i, silent) {
@@ -632,7 +640,9 @@
       try { saved = localStorage.getItem(FS_KEY); } catch (e) {}
       applyFs(saved === null ? 1 : (parseInt(saved, 10) || 0), true);
     })();
-    if (!forceFresh()) load();
+    // 先載入畫面（避免 replace 失敗時白屏），再視需要換成全新 URL
+    load();
+    forceFresh();
   </script>
 </body>
 </html>

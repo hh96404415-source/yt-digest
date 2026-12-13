@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT 摘要</title>
+<!-- 這是「加到主畫面」專用的入口頁：
+     每次開啟都轉到 index.html?r=<當下時間>，等於每次都是全新網址，
+     iOS 對新網址沒有快取可用，必定回源拿最新 HTML 與最新資料。 -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YT 摘要">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+  html, body { margin:0; height:100%; background:#0f1115; color:#8b93a1;
+    font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; }
+  body { display:flex; align-items:center; justify-content:center; font-size:16px; }
+</style>
+</head>
+<body>
+<div>載入中…</div>
+<script>
+  (function () {
+    var u = 'index.html?r=' + Date.now();
+    try { location.replace(u); } catch (e) { location.href = u; }
+    // 萬一 3 秒後還在這一頁（replace 被攔），就用連結方式再跳一次
+    setTimeout(function () { if (location.pathname.indexOf('index.html') < 0) location.href = u; }, 3000);
+  })();
+</script>
+</body>
+</html>
