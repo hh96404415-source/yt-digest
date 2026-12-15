@@ -2,6 +2,17 @@
  {
   "date": "2026-12-07",
   "channel": "AI 风向标",
+  "title": "Astra 6.3将至？Opus 5.6临近发布！Gemini机器人登陆Antigravity！MiniMax Bunny上线！ | AI日报12.07",
+  "url": "https://www.youtube.com/watch?v=Zgqt9qb4Q_8",
+  "duration": "",
+  "summary": "【主旨】彙整12月7日AI領域重大動態，涵蓋新模型發布預告、雲端開發工具升級、硬體晶片進展及開源項目更新。\n【重點】\n- 新一代模型如Astra 6.3、Opus 5.6等即將發布，傳聞中Sunnet 5.6表現較弱；Gemini機器人據傳將整合至Google DeepMind的Antigravity平台。\n- Google Antigravity雲端Remote Agents大幅升級，支援多Agent協作與終端操作，但僅限Pro/Ultra用戶；NVIDIA論文顯示GPT-6 Astra結合視覺工具在多數基準測試中勝出。\n- 美國NSA秘密叫停OpenAI與Anthropic部分內部模型開發，擔憂加密數學突破被竊取，加速全球後量子加密遷移。\n- Minimax推出AI管家Bunny管理並行任務，其創始人認為M4模型僅為起點，下一代將大幅提升RL算力比例；Salesforce開源SOV Omni 1 Mini支援語音多模態客服。\n- 硬體方面，特朗普宣布美國將生產1.4nm晶片，台積電投資升至2650億美元；SK海力士因成本考量明年停產24G LPDDR5X DRAM。\n- 其他開源與技術進展包括Google DeepMind開源Formal Papers項目、NVIDIA發布USDCraftVR、以及Delta S2實現低解析度影片即時4倍放大。\n【結論/金句】Gemini 4 Neon與Gemini機器人組合潛力驚人，若現在發布將引發轟動。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "id": "aZgqt9qb4Q_8"
+ },
+ {
+  "date": "2026-12-07",
+  "channel": "AI 风向标",
   "title": "MiniMax开源MFlashKV！高并发测试追平显存！",
   "url": "https://www.youtube.com/watch?v=RhaXvjvvcKQ",
   "duration": "",
