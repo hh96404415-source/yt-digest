@@ -23,6 +23,28 @@
  },
  {
   "date": "2026-12-18",
+  "channel": "AI 风向标",
+  "title": "突发！官宣！GPT-6.3 Astra登陆Arena限时72小时！IBM疑似12T新模型曝光？Skydive上线24小时被逆向开源！ | AI日报12.18",
+  "url": "https://www.youtube.com/watch?v=u21WDP1UzZM",
+  "duration": "",
+  "summary": "【主旨】2025年12月18日AI領域每日新聞速覽，涵蓋OpenAI GPT 6.3 Astra Medium開放測試、IBM超大型模型外洩、谷歌Gemini新模型預兆、以及多款新模型與工具發布。\n\n【重點】\n- OpenAI GPT 6.3 Astra Medium在Arena限時開放72小時直接測試；洩露消息稱IBM plans 12月底前發布12兆參數模型Bob Phoenix，AAI得75分、ECI得187分，據稱超越Anthropic、OpenAI與Google旗艦模型。\n- 谷歌多項跡象暗示新模型將至：推理檔位可能改為Tunston三級制，Antigravity平台被發現路由至Gemini 4 NeonA，Notebook LM程式碼中出現「Redon」字樣，但均未獲官方確認。\n- Pixmers發布Pixasomi模型，可原生生成90秒2K影片，在Artificial Analysis文生影片榜排名第一；Sobi發布27B開源模型Noma 1.5，量化後僅16G，可在邊緣設備運行，多項基準超越GPT。\n- OpenAI發布電腦操作智能體Skydive，可即時語音聆聽、螢幕識別並代使用者操作電腦，但不到24小時即被開發者逆向開源，類似專案OpenSky還支援Mac、Windows、Linux三平台。\n- NVIDIA開源工具AutoFall，可精確診斷AI智能體失敗原因，將失敗模式轉為可重複執行的檢查項；谷歌在HuggingFace發布3D人臉網格回歸器，實現高保真3D人臉重建。\n- 智力榜排名：Claude Fable 5.2 Max以65分居首，GPT 6.3 Extra Max 64分次之；開源與國產陣營活躍，Minimax M4與Kimi K3.1 Pro並列第11、12名。\n\n【結論/金句】Skydive發布不到24小時即被逆向開源，引發「你會用原版還是開源版？」的討論，凸顯AI智能體領域開放與商業化的張力。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "id": "u21WDP1UzZM"
+ },
+ {
+  "date": "2026-12-18",
+  "channel": "三少科技",
+  "title": "LLM 走错路？JEPA是什么？一期看懂",
+  "url": "https://www.youtube.com/watch?v=ierSg43G0Fk",
+  "duration": "",
+  "summary": "【主旨】浙大博士生聲稱徹底解決JEPA架構引發AI圈熱議，但至今未公開論文與程式碼，事件真假摻半、各方反應值得觀察。\n\n【重點】\n- 浙大博士生孫俊涵於12月13日在X上僅發三句話，聲稱徹底解決JEPA並預言多模態時代來臨，短時間內吸引超過1200萬瀏覽，圖靈獎得主楊立坤（Yann LeCun）也在评论区旁觀。\n- 孫俊涵團隊並非無來歷之人：今年5月才開始研究JEPA，7月和11月分別發表了兩篇有論文和程式碼的公開研究，解決了JEPA「反應慢」（提速約300倍）和「模型擺爛」（成功率從31.9%翻倍至65%）兩大痛點，楊立坤曾回覆「nice」並鼓掌。\n- 然而12月的「大衛星」至今五天未見任何新論文或程式碼，社群流傳的「6億參數打敗700億參數」「關係人類文明安全暫不开源」等說法均為小道消息，甚至有人將他人的復現成果張冠李戴。\n- 楊立坤後續回應相當克制，表示「要拿證據說話，但也別誇大」，並指出JEPA是一整個技術家族而非一道有標準答案的數學題，很難說誰一人就徹底解決了它。\n- 影片認為大語言模型與JEPA並非你死我活的關係，Meta自身的VJEPA2已將視頻編碼器與大語言模型結合，兩條路線可以互補。\n\n【結論/金句】一個博二學生半年就能做出讓楊立坤回「nice」的論文，說明JEPA方向仍新、機會很多；對這件事，不急著捧也不急著罵，等結果說話。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "id": "ierSg43G0Fk"
+ },
+ {
+  "date": "2026-12-18",
   "channel": "AI 101",
   "title": "AI 猜手機密碼爆紅，關鍵細節改變解讀 #Shorts",
   "url": "https://www.youtube.com/watch?v=XnS8PZ3sN-E",
@@ -42,6 +64,17 @@
   "read": "",
   "category": "科技新聞/趨勢",
   "id": "SSnCsY9Czzg"
+ },
+ {
+  "date": "2026-12-18",
+  "channel": "三少科技",
+  "title": "claude cli ，AI 使用手册，新手入门 vibe coding 必备",
+  "url": "https://www.youtube.com/watch?v=Q7sUJP3a8g8",
+  "duration": "",
+  "summary": "【主旨】以「個人記帳本」為實戰案例，完整教學 Claude Code 從安裝到進階功能的全流程操作。\n\n【重點】\n- **安裝與基本操作**：Claude Code 是終端機版的 AI 助手，能直接讀取電腦檔案、執行命令、修改程式碼，與網頁版聊天最大的差異在於它會「自己動手做事」。透過斜杠（/）叫出所有命令，感嘆號（!）切換命令模式，@符號快速引用檔案，Shift+Enter 換行，ESC 打斷正在執行任務。\n- **三種權限模式**：Auto Mode（自動判斷風險）、Manual Mode（每步確認）、Plan Mode（只規劃不執行），大需求建議先用 Plan Mode 產出方案再動手。\n- **版本控制與回退機制**：支援雙擊 ESC 回退到任意訊息節點、斜杠 /diff 查看修改差異、/resume 恢復歷史對話、/branch 建立分支實驗不同方向，但分支只複製對話不複製檔案，需搭配 Git 存檔才能完整回溯。\n- **記憶與規則管理**：CLAUDE.md 是寫給 AI 的「入職手冊」，每次開啟自動讀取，可用 /init 自動生成；/compact 壓縮過長對話節省記憶空間；/context 查看記憶容量使用狀況。\n- **進階功能生態**：Skills（技能）可將重複流程寫成模板一次定義反覆使用；子代理（Sub-agent）可派多個助手平行處理任務；MCP 像萬能插頭連接外部工具查詢最新文件；Hook 可設定強制規則攔截危險操作；Plugin 市場有數千個現成插件可安裝；Mod 可修改 Claude Code 自身介面；/loop 支援定時循環自動執行任務。\n\n【結論/金句】一個放帳單的資料夾，透過 Claude Code 逐步長成會自己記帳、自己出月報的小工具，全程零程式碼，AI 不只是聊天機器人，而是會自己動手幹活的助手。",
+  "read": "",
+  "category": "應用/教學",
+  "id": "Q7sUJP3a8g8"
  },
  {
   "date": "2026-12-17",
@@ -2367,17 +2400,6 @@
  {
   "date": "2026-12-09",
   "channel": "AI 101",
-  "title": "博士生讓Claude不到五小時，在NASA舊影像標出矮行星候選天體 #Shorts",
-  "url": "https://www.youtube.com/watch?v=hqH2KUyn0IE",
-  "duration": "",
-  "summary": "【主旨】多倫多大學一位天文博士生利用AI工具Cloud，在NASA公開衛星影像中成功標出一顆矮行星候選天體。\n【重點】\n- 多倫多大學博士生Nolan Kublischke本業研究星系，從未找過矮行星，他給AI工具Cloud的指令是先找第九行星，找不到就找新的矮行星候選天體。\n- Cloud從零撰寫程式，將同一片天空不同時間的影像沿可能的移動路徑錯開疊加，使緩慢移動的暗天體被疊亮而顯現。\n- 該天體直徑估計700至900公里，約為冥王星的三分之一，且在一張未用於計算軌道的日本 SUBARU 望遠鏡舊影像中，恰好出現在預測位置。\n- 第九行星本身並未被找到，但MIT團隊也獨立發現了同一顆矮行星候選天體，並邀請該博士生成為論文共同作者。\n- 影片強調重點不在於AI有多神，而在於舊資料中仍埋藏大量尚未被發掘的發現。\n【結論/金句】重點不是AI多神，是舊資料裡還埋著多少發現。",
-  "read": "",
-  "category": "應用/教學",
-  "id": "hqH2KUyn0IE"
- },
- {
-  "date": "2026-12-09",
-  "channel": "AI 101",
   "title": "黃仁勳1月才說AI機房用不到冰水主機，做這台機器的百年老店，12月就被三星整間買走",
   "url": "https://www.youtube.com/watch?v=hiW3mXBlXLM",
   "duration": "",
@@ -2407,17 +2429,6 @@
   "read": "",
   "category": "模型/工具測評",
   "id": "_NJJiJoY7ns"
- },
- {
-  "date": "2026-12-09",
-  "channel": "",
-  "title": "Google Nano Banana 3 登場：平面圖直接拆圖層、原生透明背景、API 維持原價 #Shorts",
-  "url": "https://www.youtube.com/watch?v=Y808g6UZes0",
-  "duration": "",
-  "summary": "【主旨】Google 推出 Nano Banana 3 影像生成模型，新增平面圖拆塗層、透明背景輸出及可編輯 SVG 等功能，基於 Gemini 3.6 Flash 改進。\n【重點】\n- Nano Banana 3 支援點擊或塗鴉選擇物件進行修改，可自動拆出背景、主體和文字塗層，並原生輸出透明 PNG。\n- 透過 API 和 Flow 可輸出可編輯 SVG，並能自動適應光影；Flow 支援 14 張參考圖統一風格，原生輸出 1K、2K，最高放大至 8K。\n- 官方評測中透明背景分數由前代 0.429 升至 0.93，大幅拋離前代；測套層 Allodat 達 11809 分。\n- 限制方面：API 無免費額度，1K 細字型可能模糊，8K 放大每張需 0.34 美元，標準 API 1K 維持 0.0336 美元起。\n- 即日登陸 Gemini、Flow 和 AI Studio 三大平台。\n【結論/金句】有了拆塗層和 SVG 功能，Nano Banana 3 在影像生成的可控性和實用性上大幅提升，但是否值得轉用取決於使用者需求與預算。",
-  "read": "",
-  "category": "科技新聞/趨勢",
-  "id": "Y808g6UZes0"
  },
  {
   "date": "2026-12-09",
@@ -2913,17 +2924,6 @@
   "read": "",
   "category": "科技新聞/趨勢",
   "id": "PVDY8FkC4e0"
- },
- {
-  "date": "2026-11-25",
-  "channel": "",
-  "title": "免費搵出網站隱藏 FAQ！3 步用 Google Search Console 提升 GEO（AI 搜尋引用）｜香港版 16 條公式 #Shorts",
-  "url": "https://www.youtube.com/watch?v=T-5IJtN5ZGA",
-  "duration": "",
-  "summary": "【主旨】傳授如何利用 Google Search Console 挖掘用戶隱藏問題，透過 GEO（AI 搜尋優化）策略讓 AI 搜尋引擎主動推薦網站。\n【重點】\n- SEO 已進化為 GEO（AI 搜尋優化），用戶會用完整長句提問（如「香港怎樣用？多少錢？哪間好？」），AI 偏好直接引用「一段問題＋一段直答」的網頁內容。\n- 利用免費的 Google Search Console，貼上專為廣東話及中英夾雜設計的 RegEx 篩選公式，即可一鍵找出 18 字以上的長尾提問。\n- 操作步驟：進入 Performance → Search Results → Add Filter → Query → Custom RegEx，貼入公式後按曝光排序，找出高曝光但點擊率低的事務型問題。\n- 將這些高價值的長尾問題加入現有文章作為 H2 小標題，並在第一段直接給出答案，讓 AI 最容易引用。\n- 創作者已實測整理 16 條香港版公式，涵蓋長尾問題、教學、價錢和比較等類型，提供 PDF 下載。\n【結論/金句】補回客戶常問但未被回答的隱藏問題，AI 就最容易引用你的網站。",
-  "read": "",
-  "category": "應用/教學",
-  "id": "T-5IJtN5ZGA"
  },
  {
   "date": "2026-11-24",
