@@ -23,6 +23,17 @@
  },
  {
   "date": "2026-12-09",
+  "channel": "",
+  "title": "Google Nano Banana 3 登場：平面圖直接拆圖層、原生透明背景、API 維持原價 #Shorts",
+  "url": "https://www.youtube.com/watch?v=Y808g6UZes0",
+  "duration": "",
+  "summary": "【主旨】Google 推出 Nano Banana 3 影像生成模型，新增平面圖拆塗層、透明背景輸出及可編輯 SVG 等功能，基於 Gemini 3.6 Flash 改進。\n【重點】\n- Nano Banana 3 支援點擊或塗鴉選擇物件進行修改，可自動拆出背景、主體和文字塗層，並原生輸出透明 PNG。\n- 透過 API 和 Flow 可輸出可編輯 SVG，並能自動適應光影；Flow 支援 14 張參考圖統一風格，原生輸出 1K、2K，最高放大至 8K。\n- 官方評測中透明背景分數由前代 0.429 升至 0.93，大幅拋離前代；測套層 Allodat 達 11809 分。\n- 限制方面：API 無免費額度，1K 細字型可能模糊，8K 放大每張需 0.34 美元，標準 API 1K 維持 0.0336 美元起。\n- 即日登陸 Gemini、Flow 和 AI Studio 三大平台。\n【結論/金句】有了拆塗層和 SVG 功能，Nano Banana 3 在影像生成的可控性和實用性上大幅提升，但是否值得轉用取決於使用者需求與預算。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "id": "aY808g6UZes0"
+ },
+ {
+  "date": "2026-12-09",
   "channel": "三少科技",
   "title": "Nano Banana 3 来袭，主打分层精准编辑，一期看懂",
   "url": "https://www.youtube.com/watch?v=CNfXm8OrQos",
@@ -3988,6 +3999,17 @@
   "url": "https://www.youtube.com/watch?v=T-5IJtN5ZGA",
   "duration": "",
   "summary": "【主旨】介紹如何利用 Google Search Console 的 RegEx 功能找出長尾問題，以優化網站內容讓 AI 搜尋引擎主動引用。\n【重點】\n- 搜尋優化趨勢從傳統 SEO 的短關鍵字轉向 GEO（AI 搜尋優化），用戶傾向詢問完整的具體問題。\n- AI 在回答時偏好直接引用包含「問題 + 直答」結構的網頁內容，因此補全常見問題能增加被引用機率。\n- 利用免費的 Google Search Console，透過貼上特定的 RegEx 篩選公式，可快速從雜訊中篩選出高曝光但低點擊率的長尾問題。\n- 操作步驟為進入 Performance 選單，添加 Query 自訂 RegEx 篩選器，並按曝光量排序以識別關鍵缺失內容。\n- 針對篩選出的高價值問題，應在現有文章中新增 H2 小標題並提供直截了當的答案，以提升 AI 抓取與引用的機率。\n【結論/金句】關鍵是找出客人在問但你未回答的隱藏問題，並用「直答」形式補全，讓 AI 最容易引用你。",
+  "read": "",
+  "category": "應用/教學",
+  "id": "aT-5IJtN5ZGA"
+ },
+ {
+  "date": "2026-11-25",
+  "channel": "",
+  "title": "免費搵出網站隱藏 FAQ！3 步用 Google Search Console 提升 GEO（AI 搜尋引用）｜香港版 16 條公式 #Shorts",
+  "url": "https://www.youtube.com/watch?v=T-5IJtN5ZGA",
+  "duration": "",
+  "summary": "【主旨】傳授如何利用 Google Search Console 挖掘用戶隱藏問題，透過 GEO（AI 搜尋優化）策略讓 AI 搜尋引擎主動推薦網站。\n【重點】\n- SEO 已進化為 GEO（AI 搜尋優化），用戶會用完整長句提問（如「香港怎樣用？多少錢？哪間好？」），AI 偏好直接引用「一段問題＋一段直答」的網頁內容。\n- 利用免費的 Google Search Console，貼上專為廣東話及中英夾雜設計的 RegEx 篩選公式，即可一鍵找出 18 字以上的長尾提問。\n- 操作步驟：進入 Performance → Search Results → Add Filter → Query → Custom RegEx，貼入公式後按曝光排序，找出高曝光但點擊率低的事務型問題。\n- 將這些高價值的長尾問題加入現有文章作為 H2 小標題，並在第一段直接給出答案，讓 AI 最容易引用。\n- 創作者已實測整理 16 條香港版公式，涵蓋長尾問題、教學、價錢和比較等類型，提供 PDF 下載。\n【結論/金句】補回客戶常問但未被回答的隱藏問題，AI 就最容易引用你的網站。",
   "read": "",
   "category": "應用/教學",
   "id": "aT-5IJtN5ZGA"
