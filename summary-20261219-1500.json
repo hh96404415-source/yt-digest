@@ -99,6 +99,17 @@
   "id": "NKybEdmZS34"
  },
  {
+  "date": "2026-12-18",
+  "channel": "AI 101",
+  "title": "Hermes 手機版訂閱，同一方案藏著兩種價格 #Shorts",
+  "url": "https://www.youtube.com/watch?v=JBfU7UVN_fg",
+  "duration": "",
+  "summary": "【主旨】Hermis 官方手機版上線，但美國 App Store 的訂閱價格比官網貴約五成，提醒消費者比較購買管道。\n【重點】\n- Hermis 官方手機版已上架，免費下載，支援 iPhone、iPad 及 Android。\n- 同樣的 Plus 訂閱方案，官網月費 20 美元，美國 App Store 卻標價 29.99 美元，價差約五成。\n- 付費方案提供官方雲端代理與 AI 使用額度，可透過手機交辦研究、寫作、程式及排程任務。\n- 代理可在電腦、伺服器或官方雲端執行，自行架設 Hermis 代理也能透過 App 連線，不必訂閱官方雲端服務。\n- 建議消費者在訂閱前先比較官網與 App Store 的價格差異，將訂閱入口納入比價清單。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "id": "JBfU7UVN_fg"
+ },
+ {
   "date": "2026-12-17",
   "channel": "进化中的阿陈",
   "title": "AI日报：前脚Claude Fable 5.5疑似泄密，后脚OpenAI挑战百万美元数学悬赏！Kimi新编程模型曝光，谷歌Gemini新招也要来了！",
@@ -2957,17 +2968,6 @@
   "read": "",
   "category": "應用/教學",
   "id": "XTg7Ed3LD9w"
- },
- {
-  "date": "2026-11-24",
-  "channel": "",
-  "title": "Pika Enact：AI 拍片不再抽卡！走進實時 AI 片場當導演，擺位、講戲、運鏡原理全拆解",
-  "url": "https://www.youtube.com/watch?v=HtfUo4fOas0",
-  "duration": "",
-  "summary": "【主旨】拆解 PikaLabs 於 2024 年 11 月 18 日公開的 PikaInstant 即時導演模式技術，以及 Google DeepMind 同期推出的世界模型 Genie 4，說明 AI 影片生成正從文字提示詞過渡到即時口語導演的全新范式。\n\n【重點】\n- PikaLabs 基於 Minimax X3 做後訓練，用蒸餾技術將 50 步壓縮至 6 步，使影片生成速度快於播放速度（達 1.75 倍），實現即時串流生成，告別傳統「抽卡」模式。\n- 三大核心功能：Live Staging（滑鼠即時拖移角色與物件，光影、重力自動物理運算）、Live Actor Direction（口語指導 AI 演員排練與表演，角色具備記憶與情緒）、Live Camera Control（即時運鏡，借助 Blender 3D 虛擬攝影機讓 AI 實時生成不同角度場景）。\n- 技術架構分「大腦」與「身體」兩層：大腦為劇本語言模型，將指令與排練記憶翻譯成含動作、對白、情緒、燈光的節拍表；身體為蒸餾後的因果影音模型，每 0.7 秒串流一小段，配合滑動記憶快取與自我強制蒸餾，將延遲壓至 0.4 秒以下。\n- 物理重力效果透過「物理驅動合成數據引擎」訓練：先以 3D 替身模擬重量慣性軌跡，再用影片模型渲染為真人畫面，自動記錄滑鼠座標生成大量配對訓練數據，無需人工標註。\n- 目前限制明顯：Live Camera Control 需 8 張 B38 頂級顯示卡組成的資料中心，輸出僅 400P 低清，尚未開放公眾測試；Google Genie 4 則可即時生成每秒 24 格 720P 互動世界並支援角色對話，但技術同樣處於早期階段。\n\n【結論/金句】AI 影片生成的介面正經歷從純文字提示詞、範本自動化到即時導演模式的三階段演變，當運算速度快過播放速度時，創作者不再是程式設計師，而是真正站在片場喊 Action 的導演。",
-  "read": "",
-  "category": "科技新聞/趨勢",
-  "id": "HtfUo4fOas0"
  },
  {
   "date": "2026-11-24",
