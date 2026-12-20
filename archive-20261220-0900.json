@@ -4214,6 +4214,17 @@
  },
  {
   "date": "2026-11-24",
+  "channel": "",
+  "title": "不用再困在黑畫面 Terminal！1 分鐘看懂 Antigravity × ACP（同一個工作台切換 Gemini 4 / Codex / Claude）",
+  "url": "https://www.youtube.com/watch?v=XTg7Ed3LD9w",
+  "duration": "",
+  "summary": "【主旨】介紹 ACP（Agent Client Protocol）如何將 Anti-Gravity 的 AI 引擎無縫接駁到終端機或其他工作台介面，實現統一界面切換不同 AI 模型。\n\n【重點】\n- ACP（Agent Client Protocol）能將工作台與背後 AI 引擎分離，讓使用者在同一個介面中切換不同模型（如 Gemini 4、Codex、Clock Code），無需開啟多個應用程式。\n- 使用 ACP 的好處包括：直接在 Terminal 中查看檔案改動、檔案與紀錄全部保留、沿用原有月費帳戶，且權限控管會彈窗確認。\n- 這是 Google 官方認可的連接方式；若使用非官方工具（如 AGY-P 或抽登入憑證），帳戶將被停用。\n- 設定僅需三步：安裝 CLI → 執行 `AGY-ACP-Login` 登入 → 在工作台填入 AGY 參數並指定 ACP；若使用 Zolcomputer 或 T3 Code，可在設定頁直接依指引連接。\n- 個人互動使用走 ACP 登入即可；若要無人值守自動化，則需改用 API Key。\n\n【結論/金句】「直接用你原本的月費賬戶撤換大腦」——ACP 讓你在不換錢包的情況下，隨時切換不同 AI 模型的大腦。",
+  "read": "",
+  "category": "應用/教學",
+  "id": "aXTg7Ed3LD9w"
+ },
+ {
+  "date": "2026-11-24",
   "channel": "最佳拍档",
   "title": "AMD也有自己的中国问题​ | AMD | 英伟达 | 浪潮信息 | 浪潮信息 Systems | Aivres | Kaytus | Maginfra | 实体清单 | 出口管制 | BIOS固件",
   "url": "https://www.youtube.com/watch?v=XMpdJ4I4wyY",
