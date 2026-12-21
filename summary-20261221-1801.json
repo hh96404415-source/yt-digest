@@ -243,6 +243,17 @@
  },
  {
   "date": "2026-12-18",
+  "channel": "",
+  "title": "「Agent Economy」，近 3 個月經 AI Agent 上網消費額暴升 115 倍",
+  "url": "https://www.youtube.com/watch?v=LAtEqtzBe9w",
+  "duration": "",
+  "summary": "【主旨】AI Agent 正從科幻走向現實，預示一個由 AI 自主消費、採購、付款的新經濟體系（Agent Economy）正在成形。\n\n【重點】\n- AI Agent 自動幫人上網消費的金額在三個月內暴升115倍，主要用於購買家電、訂閱服務及訂機票酒店，甚至有人讓 AI 代繳租金水電費。\n- 科技界分裂為兩大陣營：傳統 SaaS 巨頭（如 Google）設圍牆限制外部 AI Agent 存取，底層基建公司（如 Stripe）則大開大門擁抱 AI Agent 生態。\n- 互聯網規格中早已預留的 HTTP 402（需付款）狀態碼，隨著穩定幣與 x402 技術落地，將實現 AI Agent 按篇、按次、幾美仙的微額即時付款，告別月費訂閱制。\n- 為保障安全，出現三層防護機制：Cloudflare 的雙層虛擬錢包架構（限額、限商戶）、工具超市平台（如 Composio 整合2000+工具並設預算上限）、以及 Stripe 收購 OpenRouter 實現 AI 算力與費用的統一管理。\n- 銀行業正從 KYC（Know Your Customer）過渡到 KYA（Know Your Agent），新加坡金管局已聯合四大銀行啟動 Sandbox 實測，但高風險交易仍須真人生物認證確認。\n- 重演1880年代電力革命歷史：舊公司在現有架構上貼 AI 功能，新創公司则 Day 1 就是 Agent Native，前1%最激進公司每人每月 AI 花費達1萬美元，與中位數公司相差600倍，新創企業收入中位數已連續兩年大幅成長。\n\n【結論/金句】未來每間公司要管兩件事：管錢（虛擬錢包與限額）和管 AI Token 算力花費。AI 可以幫我們做事，但不能幫我們做決定。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "id": "LAtEqtzBe9w"
+ },
+ {
+  "date": "2026-12-18",
   "channel": "AI 101",
   "title": "Hermes 手機版訂閱，同一方案藏著兩種價格 #Shorts",
   "url": "https://www.youtube.com/watch?v=JBfU7UVN_fg",
@@ -2550,17 +2561,6 @@
   "read": "",
   "category": "模型/工具測評",
   "id": "JlwfDRqPgGE"
- },
- {
-  "date": "2026-12-09",
-  "channel": "Yolo 街",
-  "title": "SpaceX 合併告吹！13 分鐘睇晒 Tesla 股東大會 4 大底牌 | TESLA懶人包",
-  "url": "https://www.youtube.com/watch?v=Ft0ioND9LWQ",
-  "duration": "",
-  "summary": "【主旨】Tesla 2026年股東大會重點整理：與SpaceX合併告吹、停產Model S/X讓路Cyber Cab、Optimus人形機械人占未來八成收入目標，以及Musk對中國製造業的量產實力的坦誠評價。\n\n【重點】\n- Tesla與SpaceX合併談判因估值談不拢，僅四天即告吹並解散特別委員會，消息導致股價急跌約12%；若成事，新公司市值估達3.5至3.6兆美元。\n- Tesla宣布停產Model S、Model X及Cyber Truck，將產能全數轉向無方向盤的Cyber Cab，宣稱產量可提高5倍、利潤高出約10倍；但面臨自救軟體未完善及車廂清潔設計兩大瓶頸，12月僅以邀請制在德州交付少量車輛，月費299美元。\n- Musk描繪未來收入結構：Optimus人形機械人占八成、Cyber Cab占一成半、其餘業務僅5%；量產Optimus將面臨球波減速器需求量為全球現產量6倍的巨大挑戰，Tesla決定自行設計製造關鍵零組件。\n- Musk坦承目前全球僅中國具備機械人大規模量產能力，直言「除了中國之外，見不到其他公司做得到」，並肯定中國製造業實力的同時感嘆美國長期忽視本土製造。\n- Hardware 3舊車主升級問題：Musk首次說明舊晶片因第三方網路控制器漏洞，實際記憶體頻寬僅為AI4的百分之一；現場有車主要求免費升級至新硬體，Musk僅回一個「是」字，但細節尚未公布。\n- 其他要點：自家晶片廠TerraFab已動工、不會因AI裁員反增聘軟體工程師、暫不推出Tesla App Store、Solar Roadster目標2028年交付但價格細節未定。\n\n【結論/金句】Musk的Timeline短期經常遲到走數，但長遠方向從未偏離——從2006年《Secret Tesla Motors Master Plan》的四步宏圖，二十年後全部實踐；Tesla未來幾年失去SpaceX合併這張牌，必須靠自己走完從自動駕駛到人形機械人的轉型之路。",
-  "read": "",
-  "category": "科技新聞/趨勢",
-  "id": "Ft0ioND9LWQ"
  },
  {
   "date": "2026-12-09",
