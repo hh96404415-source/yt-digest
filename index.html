@@ -186,10 +186,10 @@
     var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
                   mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '', _sig: '' };
     var READ_KEY = 'ytdigest_read';
-    var UI_VER = '2026-12-13b';
+    var UI_VER = '2026-12-23a';
     // 由 export_summary.py 每次匯出自動改寫（例如 '20261213-1505'）。
     // 資料檔名帶這串版本，等於每次資料更新都換一條 iOS 從未見過的路徑。
-    var DATA_VER = '20261222-1013';
+    var DATA_VER = '20261223-0926';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
 
@@ -197,6 +197,13 @@
       return String(s == null ? '' : s)
         .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
         .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    // DATA_VER 由 export_summary.py 每次匯出改寫（例如 '20261222-1013'）；
+    // 佢先係「資料更新時間」，唔好再用 new Date()（頁面開啟時間）當更新時間。
+    function dataUpdatedText() {
+      var m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(DATA_VER || '');
+      if (!m) return DATA_VER ? ('版本 ' + DATA_VER) : '未知';
+      return m[1] + '/' + m[2] + '/' + m[3] + ' ' + m[4] + ':' + m[5];
     }
     function hl(html) {
       return html
@@ -452,7 +459,7 @@
       document.getElementById('btnAllRead').style.display = state.editMode ? '' : 'none';
       document.getElementById('btnClearRead').style.display = state.editMode ? '' : 'none';
       var newest = state.rows.length ? (state.rows[0].date || '') : '';
-      var sub = '更新於 ' + new Date().toLocaleString() + ' · v' + UI_VER + (newest ? ' · 最新 ' + newest : '');
+      var sub = '資料更新於 ' + dataUpdatedText() + ' · v' + UI_VER + (newest ? ' · 最新 ' + newest : '');
       if (state.editMode) sub += ' · 管理模式（連點標題兩下關閉）';
       document.getElementById('updated').textContent = sub;
 
