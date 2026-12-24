@@ -70,6 +70,19 @@
     .card.read { opacity: .45; }
     .card { transition: transform .18s ease-out; }
     .card.swiping { transition: none; background: #233026; }
+    .topic-group {
+      display: flex; align-items: center; gap: 9px; margin: 18px 2px 9px;
+      color: #8b93a1; font-size: calc(var(--fs) - 6px); cursor: pointer;
+      -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+    }
+    .topic-group .tg-name { color: #9cc6ff; font-weight: 700; }
+    .topic-group .tg-count { color: #6b7380; }
+    .topic-group .tg-caret { color: #6ea8ff; font-size: 12px; }
+    .topic-group .tg-read {
+      margin-left: auto; background: transparent; border: 1px solid #2f4a33; color: #7fd08c;
+      font-size: 12px; padding: 3px 9px; border-radius: 999px; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
     .meta { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
     .channel {
       background: #2a3140; color: #aab4c6; font-size: calc(var(--fs) - 5px);
@@ -165,6 +178,7 @@
       <span id="count"></span>
       <button class="btn-all" id="btnAllRead" onclick="markAll()">✓ 全部已讀</button>
       <button class="btn-all" id="btnClearRead" onclick="clearReadAll()">清除已讀</button>
+      <button class="btn-all" id="btnGroupToggle" onclick="toggleGrouping()">同題摺疊：開</button>
     </div>
     <div class="chips" id="chips"></div>
     <div class="search" id="searchWrap">
@@ -184,12 +198,15 @@
     // 隱形入口：連點標題兩下 → 顯示「✓ 已讀 / 全部已讀」；再連點兩下關閉。
     // 「已讀」只記在這台裝置的 localStorage，不會寫回任何地方、不影響別人。
     var state = { rows: [], filter: 'all', showRead: false, open: {}, readIds: {}, editMode: false, fav: {},
+                  group: true, groupOpen: {},
                   mode: 'main', arc: null, arcLoading: false, arcErr: '', q: '', _sig: '' };
     var READ_KEY = 'ytdigest_read';
-    var UI_VER = '2026-12-23a';
+    var GROUP_KEY = 'ytdigest_group';
+    var TOPIC_WINDOW_DAYS = 14;
+    var UI_VER = '2026-12-25a';
     // 由 export_summary.py 每次匯出自動改寫（例如 '20261213-1505'）。
     // 資料檔名帶這串版本，等於每次資料更新都換一條 iOS 從未見過的路徑。
-    var DATA_VER = '20261225-0058';
+    var DATA_VER = '20261225-0142';
     var EDIT_KEY = 'ytdigest_edit';
     var FAV_KEY = 'ytdigest_fav';
 
@@ -250,6 +267,17 @@
         localStorage.setItem(READ_KEY, JSON.stringify(Object.keys(state.readIds)));
       } catch (e) {}
     }
+    function loadGroupPref() {
+      try { var v = localStorage.getItem(GROUP_KEY); state.group = v === null ? true : v !== '0'; }
+      catch (e) { state.group = true; }
+    }
+    function toggleGrouping() {
+      state.group = !state.group;
+      state.groupOpen = {};
+      try { localStorage.setItem(GROUP_KEY, state.group ? '1' : '0'); } catch (e) {}
+      render();
+      toast(state.group ? '同題摺疊：開' : '同題摺疊：關（顯示全部）');
+    }
     // ── 最愛（收藏）：整張卡片複製進 localStorage，即使日後被 50 條上限清掉也還在 ──
     function loadFav() {
       try {
@@ -269,7 +297,8 @@
         toast('已取消收藏');
       } else {
         state.fav[id] = { id: r.id, date: r.date, channel: r.channel, title: r.title,
-                          url: r.url, duration: r.duration, summary: r.summary, category: r.category };
+                          url: r.url, duration: r.duration, summary: r.summary, category: r.category,
+                          topic: r.topic || '' };
         toast('已加入最愛（永久保存）');
       }
       saveFav();
@@ -418,6 +447,8 @@
       var el = document.getElementById('list');
       document.getElementById('btnAllRead').style.display = 'none';
       document.getElementById('btnClearRead').style.display = 'none';
+      var tgBtn = document.getElementById('btnGroupToggle');
+      if (tgBtn) tgBtn.style.display = 'none';
       var all = state.arc || [];
       var q = String(state.q || '').trim().toLowerCase();
       var arr = q ? all.filter(function(r){
@@ -449,10 +480,81 @@
         '</div>';
       }).join('');
     }
+    function dateMs(d) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+      if (!m) return null;
+      return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+    }
+    // 同主題（14 日內）摺成一組；arr 已係「當前 filter 下」、日期新→舊。
+    function buildGroups(arr) {
+      var units = [], byTopic = {};
+      if (!state.group) {
+        arr.forEach(function(r){ units.push({ single: true, rows: [r] }); });
+        units.forEach(function(u, i){ u.gid = i; });
+        state._groups = units;
+        return units;
+      }
+      arr.forEach(function(r){
+        var tp = String(r.topic || '').trim();
+        if (!tp) { units.push({ single: true, rows: [r] }); return; }
+        var k = tp.toLowerCase();
+        var g = byTopic[k];
+        var rms = dateMs(r.date);
+        if (g && g._anchor !== null && rms !== null && (g._anchor - rms) <= TOPIC_WINDOW_DAYS * 86400000) {
+          g.rows.push(r);
+        } else {
+          g = { single: false, key: k, topic: tp, rows: [r], _anchor: rms };
+          byTopic[k] = g;
+          units.push(g);
+        }
+      });
+      units.forEach(function(u, i){
+        u.gid = i;
+        if (!u.single && u.rows.length < 2) u.single = true;
+      });
+      state._groups = units;
+      return units;
+    }
+    function toggleGroup(gid) {
+      var g = state._groups && state._groups[gid];
+      if (!g || g.single) return;
+      state.groupOpen[g.key] = !state.groupOpen[g.key];
+      render();
+    }
+    function markGroupRead(gid) {
+      var g = state._groups && state._groups[gid];
+      if (!g || g.single) return;
+      g.rows.forEach(function(r){ state.readIds[String(r.id)] = 1; });
+      saveReadIds();
+      render();
+      toast('已將呢組 ' + g.rows.length + ' 則標記為已讀');
+    }
+    function cardHtml(r) {
+      var realIdx = state.rows.indexOf(r);
+      var open = !!state.open[realIdx];
+      var title = esc(r.title);
+      var play = r.url
+        ? '<a class="play" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="開影片">▶</a>'
+        : '';
+      var cat = r.category ? '<span class="category">' + esc(r.category) + '</span>' : '';
+      var chan = r.channel ? '<span class="channel">' + esc(r.channel) + '</span>' : '';
+      var date = r.date ? '<span class="date">發佈 ' + esc(r.date) + '</span>' : '';
+      var dot = isRead(r) ? '' : '<span class="unread-dot" title="未讀"></span>';
+      var favBtn = '<button class="btn-fav' + (isFav(r) ? ' on' : '') + '" onclick="toggleFav(' + realIdx + ')" title="' + (isFav(r) ? '取消收藏' : '收藏') + '">' + (isFav(r) ? '★' : '☆') + '</button>';
+      var doneBtn = !isRead(r) ?
+        '<button class="btn-done" onclick="event.stopPropagation();markOne(' + realIdx + ')" title="標記已讀" aria-label="標記已讀">✓</button>' : '';
+      return '<div data-idx="' + realIdx + '" class="card' + (isRead(r) ? ' read' : '') + (open ? ' open' : '') + '">' +
+        '<div class="meta">' + cat + chan + date + play + favBtn + dot + doneBtn + '</div>' +
+        '<div class="title" onclick="toggleCard(' + realIdx + ')">' + title + '<span class="caret">▸</span></div>' +
+        '<div class="body"><div class="summary">' + renderSummary(r.summary) + '</div></div>' +
+      '</div>';
+    }
     function render() {
       var el = document.getElementById('list');
       document.getElementById('searchWrap').classList.toggle('on', state.mode === 'arc');
       if (state.mode === 'arc') { renderArc(); return; }
+      var tgBtn = document.getElementById('btnGroupToggle');
+      if (tgBtn) { tgBtn.style.display = ''; tgBtn.textContent = '同題摺疊：' + (state.group ? '開' : '關'); }
       var unread = state.rows.filter(function(r){ return !isRead(r); }).length;
       document.getElementById('count').innerHTML =
         '未讀 <b>' + unread + '</b> / 共 ' + state.rows.length + ' 則';
@@ -478,26 +580,18 @@
           '<br><br><button class="chip" onclick="toggleRead()">' + (state.showRead ? '只看未讀' : '顯示已讀') + '</button></div>';
         return;
       }
-      el.innerHTML = arr.map(function(r, idx){
-        var realIdx = state.rows.indexOf(r);
-        var open = !!state.open[realIdx];
-        var title = esc(r.title);
-        var play = r.url
-          ? '<a class="play" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="開影片">▶</a>'
-          : '';
-        var cat = r.category ? '<span class="category">' + esc(r.category) + '</span>' : '';
-        var chan = r.channel ? '<span class="channel">' + esc(r.channel) + '</span>' : '';
-        var date = r.date ? '<span class="date">發佈 ' + esc(r.date) + '</span>' : '';
-        var dot = isRead(r) ? '' : '<span class="unread-dot" title="未讀"></span>';
-        var favBtn = '<button class="btn-fav' + (isFav(r) ? ' on' : '') + '" onclick="toggleFav(' + realIdx + ')" title="' + (isFav(r) ? '取消收藏' : '收藏') + '">' + (isFav(r) ? '★' : '☆') + '</button>';
-        var doneBtn = !isRead(r) ?
-          '<button class="btn-done" onclick="event.stopPropagation();markOne(' + realIdx + ')" title="標記已讀" aria-label="標記已讀">✓</button>' : '';
-        var foot = '';
-        return '<div data-idx="' + realIdx + '" class="card' + (isRead(r) ? ' read' : '') + (open ? ' open' : '') + '">' +
-          '<div class="meta">' + cat + chan + date + play + favBtn + dot + doneBtn + '</div>' +
-          '<div class="title" onclick="toggleCard(' + realIdx + ')">' + title + '<span class="caret">▸</span></div>' +
-          '<div class="body"><div class="summary">' + renderSummary(r.summary) + '</div>' + foot + '</div>' +
+      var units = buildGroups(arr);
+      el.innerHTML = units.map(function(u){
+        if (u.single) return cardHtml(u.rows[0]);
+        var openGroup = !!state.groupOpen[u.key];
+        var head = '<div class="topic-group" onclick="toggleGroup(' + u.gid + ')" title="點擊展開／收起同題">' +
+          '<span class="tg-name">' + esc(u.topic) + '</span>' +
+          '<span class="tg-count">同題 ' + u.rows.length + ' 則</span>' +
+          '<span class="tg-caret">' + (openGroup ? '▾' : '▸') + '</span>' +
+          '<button class="tg-read" onclick="event.stopPropagation();markGroupRead(' + u.gid + ')">✓ 整組已讀</button>' +
         '</div>';
+        var list = openGroup ? u.rows : [u.rows[0]];
+        return head + list.map(cardHtml).join('');
       }).join('');
     }
     // 任何狀態的卡片「按住往左滑」＝標記已讀（手指離開才判定，滑不夠遠會彈回）
@@ -584,7 +678,7 @@
       _loading = true;
       var list = document.getElementById('list');
       if (!silent) list.innerHTML = '<div class="loading">載入中…</div>';
-      loadReadIds(); loadEditMode(); loadFav();
+      loadReadIds(); loadEditMode(); loadFav(); loadGroupPref();
       fetchRows(summaryFile(), 'summary.json')
         .then(function(rows){
           rows = rows || [];
