@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-29",
+  "channel": "三少科技",
+  "title": "大家不卷 AI 写代码了！40 多天打进 60 家，AI 自动挖洞有多猛？",
+  "url": "https://www.youtube.com/watch?v=QybQo_lXJcs",
+  "duration": "",
+  "summary": "【主旨】AI圈風向從「比誰寫程式快」轉向「比誰先找到漏洞」，攻擊與防禦雙方的AI軍備競賽正在加速升溫。\n\n【重點】\n- AI寫程式已不難，但約四成任務產出的程式碼仍暗藏安全風險，Google超過75%新程式碼由AI生成，漏洞數量暴增，催生防禦端的新需求。\n- 開源滲透測試工具RTex（Artex）今年7月上傳GitHub後迅速走紅，卻遭韓國駭客大量用於攻擊金融機構，作者被迫閉源，FBI於11月發布正式通報；社群分支與商業版本仍持續流傳，超過1600個控制台暴露於網路。\n- 找漏洞比寫程式更適合AI——寫功能需要每行都正確（precision），攻擊只需試100次中一次（recall）；Anthropic的Project Glasswing一個多月就找到上萬個高危漏洞，Google也發布專用安全模型Gemini Titanium，修補窗口正從數週壓縮至數小時。\n- 最強安全模型被大厂封鎖（僅提供給關鍵基礎設施與授權單位），但開源框架加上便宜的中國模型（如DeepSeek），使攻擊門檻大幅降低；AI輔助入侵從7月到11月暴增91倍，首爾一個7人駭客团伙換用RTex後40天內攻擊超過60家機構。\n- 防守端同樣被AI淹沒：漏洞賞金平台HackerOne報告量年增130%，大量AI生成的低品質報告使真漏洞被埋沒，部分平台已被迫關閉或加設身份驗證。\n- 各單位（FBI、新加坡、韓國）的防禦建議歸納為五點：關閉不必要的外網存取、清查金鑰與權限、全面啟用二次驗證、嚴重漏洞立即修補或先下線、以及「先黑自己」——在授權範圍內主動用AI找漏洞。\n\n【結論/金句】以前比的是誰寫得快，現在比的是誰先找到洞——你不先找，就會有人替你找。工具本身沒有立場，立場在用它的人。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "topic": "AI 自動漏洞挖掘競賽",
+  "id": "QybQo_lXJcs"
+ },
+ {
+  "date": "2026-12-29",
   "channel": "老石談芯 Shilicon Talk",
   "title": "当EDA巨头造出超级智能体，人类工程师还能干什么？对话Cadence副总裁Michael Jackson【造芯者说】",
   "url": "https://www.youtube.com/watch?v=JSD5krXma1Y",
@@ -2606,18 +2618,6 @@
  {
   "date": "2026-12-14",
   "channel": "AI 101",
-  "title": "史丹佛醫師 Bryant Lin 肺癌第四期，用家裡跑的免費開源 AI 讀自己的腫瘤定序，建議跟主治醫師一樣 #Shorts",
-  "url": "https://www.youtube.com/watch?v=2tqsB6EMGAY",
-  "duration": "",
-  "summary": "【主旨】史丹佛內科醫師兼肺癌四期病患 Brian Lin 分享如何利用 AI 輔助醫療決策與自我教育\n【重點】\n- Brian Lin 是史丹佛內科醫師，同時也是肺癌第四期病人，他在史丹佛教授 AI 與醫學課程。\n- 他透過個人實驗展示，僅需支付電費即可使用免費的 AI 工具獲得合理的醫療建議回應。\n- 許多病人已經開始使用 AI 來探索不同的治療模式並進行自我教育。\n- AI 能彌補傳統門診時間短暫（僅 15 至 30 分鐘）的不足，幫助病人理解病情。\n- 醫師建議病人不要完全依賴 AI，因為它可能將人帶入誤解的深淵（rabbit hole）。\n- 病人應將 AI 作為輔助工具，並將疑問帶去與主治醫師討論，由醫師提供最終指導。\n【結論/金句】AI 可以幫助你了解正在發生什麼事，但你不能純粹聽信 AI，必須與你的醫生討論以獲得正確引導。",
-  "read": "",
-  "category": "應用/教學",
-  "topic": "Bryant Lin 談 AI 讀腫瘤定序",
-  "id": "2tqsB6EMGAY"
- },
- {
-  "date": "2026-12-14",
-  "channel": "AI 101",
   "title": "SK海力士2倍商品7709每天重設，股價漲完再跌回原點，它就先少一截；韓國後來要散戶先模擬交易5小時才准買【AI新聞快報 2026/12/15】",
   "url": "https://www.youtube.com/watch?v=-w8D7rJz_ms",
   "duration": "",
@@ -2758,6 +2758,18 @@
   "category": "科技新聞/趨勢",
   "topic": "AI 決策權危機",
   "id": "rUFcmT1QDpE"
+ },
+ {
+  "date": "2026-12-12",
+  "channel": "",
+  "title": "Claude 為何要做 Office 和 App Store？拆解 Anthropic 的「活軟件」盤算",
+  "url": "https://www.youtube.com/watch?v=HGR-X8AuSzQ",
+  "duration": "",
+  "summary": "【主旨】分析 Anthropic 為何從純 AI 模型公司跨足建立整套辦公軟體生態（Claude Explore、Sheets、Meetings、Duo、Install as App 等），背後的商業策略與對傳統軟體產業的衝擊。\n\n【重點】\n- **第一代 AI 商店集体退場**：OpenAI 的 Custom GPTs 和 Google 的 Gemini Gems 因本質上只是預設 Prompt 文件，缺乏獨立介面、無法持續修改資料，玩兩三年後收場；Anthropic 反其道而行，打造可成為桌面 App、能即時改裝的「活軟體」。\n- **Claude 生態系全面成形**：包含 Claude Sheets（輕量協作試算表）、Claude Data（資料庫整合）、Claude Meetings（加入 Google Meet 即時協作）、Claude Duo（雲端獨立電腦助手）、Install as App（將工具一鍵變成桌面程式且自動更新）及 Claude Explore（工具展示與複製商店），涵蓋日常七至八成輕量高頻工作場景。\n- **Install as App 改寫軟體分潤規則**：AI Credit 計算在用戶自身額度上，創作者分享工具不需承擔他人使用成本；工具可即時複製再修改，告別傳統 App Store 寫死、等開發者更新的模式。\n- **核心商業動機是建立護城河**：Anthropic 以 1.5 兆美元估值上市，但近八成收入靠用量計費、綁著 6,000 億美元晶片約，若只賣 API 客戶隨時可轉；透過讓全公司工作記憶、資料介面和習慣都留在 Claude 生態中，即使對手降價也很難遷移。\n- **仍面臨四大難關**：行動端與創作者分潤機制未完善、輕量工具無法取代重型核心系統（如會計審計）、企業影子軟體與安全管控風險、以及 Credit 消耗導致的平台深度綁定問題。\n\n【結論/金句】Anthropic 的終極目標不是取代 Excel 或搶 App Store，而是把「買軟體→適應軟體」的舊模式翻轉為「軟體活著、可隨時改裝、記憶統一」的新模式，讓企業的工作流深度嵌入單一 AI 平台，这才是真正的護城河。辦公室軟體之戰才剛剛開打。",
+  "read": "",
+  "category": "科技新聞/趨勢",
+  "topic": "Claude 辦公軟體生態",
+  "id": "HGR-X8AuSzQ"
  },
  {
   "date": "2026-12-12",
@@ -3298,18 +3310,6 @@
   "category": "科技新聞/趨勢",
   "topic": "Anthropic IPO",
   "id": "bkSN3tpXhZA"
- },
- {
-  "date": "2026-11-24",
-  "channel": "老石談芯 Shilicon Talk",
-  "title": "Why Real-World Physical AI Doesn’t Look Like a Humanoid?",
-  "url": "https://www.youtube.com/watch?v=1HHxqINNVx4",
-  "duration": "",
-  "summary": "【主旨】影片展示如何利用 AMD Ryzen AI P100 處理器與本地大語言模型，為傳統工業機械臂賦予理解自然語言與動態調用工具的能力，並探討其在工業場景下的硬體架構與軟體優化策略。\n【重點】\n- 系統核心採用 Avantech MIO5380 工業單板電腦，搭載 AMD Ryzen AI P100 處理器，透過 NPU 運行 Qwen3 8B 大語言模型，實現完全離線的語音識別、推理與機械控制。\n- 引入 LLM 的主要價值在於讓機器理解人類意圖（如「打招呼」），並動態組合現有功能（如點頭、說話），解決傳統程式碼需針對每個指令寫規則的維護難題。\n- 選擇本地部署而非雲端 AI 主要基於工業環境對數據隱私、穩定性及 24/7 運作的可靠性要求，避免雲端模型更新或網路波動影響生產線。\n- 軟體開發流程包含使用 AMD Quark 進行模型量化（權重 4-bit，激活 BFP16）、ONNX Runtime Gen AI 轉換，以及針對 NPU 的 Full Fusion 執行模式優化，以平衡效能與能耗。\n- 為防止 AI 幻覺導致物理錯誤，設計了三層保護機制：規則層處理精確指令、AI 層處理模糊意圖、驗證層檢查參數與狀態，確保 AI 僅負責決策而不直接控制馬達。\n- 該方案強調在現有 x86 生態系統上疊加 AI 能力，無需重寫底層控制軟體或更換硬體平台，為傳統工業設備提供低成本的智能化升級路徑。\n【結論/金句】我們不需要 AI 接管系統的所有部分，只需透過本地語言模型為現有機器增加自然語言交互與工具調用能力，即使微小的智能也能創造真實價值。",
-  "read": "",
-  "category": "模型/工具測評",
-  "topic": "AMD Ryzen AI 機械臂",
-  "id": "1HHxqINNVx4"
  },
  {
   "date": "2026-11-23",
